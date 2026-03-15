@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia, serif;
+}
+
+body{
+background:purple;
+color:white;
+line-height:1.6;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:40px;
+padding:80px;
+}
+
+.hero-text{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.hero-text h3,
+.hero-text h2,
+.hero-text p{
+background:white;
+color:purple;
+padding:10px 20px;
+border-radius:25px;
+width:fit-content;
+}
+
+.hero-img{
+text-align:center;
+}
+
+.hero-img img{
+width:320px;
+border-radius:150px;
+border:5px solid white;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+/* ABOUT */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+padding:80px;
+}
+
+.about img{
+width:300px;
+border-radius:140px;
+border:5px solid white;
+}
+
+.about-text{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.about-text h2,
+.about-text h3{
+background:white;
+color:purple;
+padding:10px 20px;
+border-radius:25px;
+width:fit-content;
+}
+
+.about-text p{
+background:#f5f0d8;
+color:purple;
+padding:20px;
+border-radius:20px;
+}
+
+/* SKILLS */
+
+.skills{
+text-align:center;
+padding:70px;
+}
+
+.skills-grid{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+}
+
+.skill{
+background:white;
+color:purple;
+padding:20px;
+border-radius:20px;
+}
+
+.skill img{
+width:70px;
+margin:10px 0;
+}
+
+/* PROJECTS */
+
+.projects{
+text-align:center;
+padding:70px;
+}
+
+.project-grid{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:40px;
+}
+
+.project{
+background:white;
+color:purple;
+padding:20px;
+border-radius:20px;
+}
+
+.project img{
+width:100%;
+border-radius:20px;
+margin:15px 0;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+gap:10px;
+}
+
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+padding:50px 30px;
+}
+
+.about{
+grid-template-columns:1fr;
+text-align:center;
+padding:50px 30px;
+}
+
+.hero-text h3,
+.hero-text h2,
+.hero-text p,
+.about-text h2,
+.about-text h3{
+margin:auto;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h1>PORTFOLIO</h1>
+
+<ul>
+<li>Home</li>
+<li>About</li>
+<li>Skills</li>
+<li>Projects</li>
+</ul>
+
+</nav>
+
+<hr>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h3>Hello I'm</h3>
+<h2>Nikitha Varshini KR</h2>
+
+<p>
+I have learned .NET framework and gained knowledge in building applications.
+It helps developers create secure and scalable software solutions.
+</p>
+
+</div>
+
+<div class="hero-img">
+<img src="girl.gif">
+</div>
+
+</section>
+
+<hr>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+<div style="text-align:center">
+<img src="girl1.gif">
+</div>
+
+<div class="about-text">
+
+<h2>About Me</h2>
+<h3>Aspiring .NET Developer</h3>
+
+<p>
+Hi I am Nikitha Varshini. I have learned .NET and developed
+basic skills in building web and application solutions using
+this framework. It helps create secure, scalable, and efficient
+software applications.
+</p>
+
+</div>
+
+</section>
+
+<hr>
+
+<!-- SKILLS -->
+
+<section class="skills">
+
+<h1>Skills</h1>
+
+<div class="skills-grid">
+
+<div class="skill">
+<h3>HTML</h3>
+<img src="html.gif">
+<p>I structure web pages using headings, forms, images and links.</p>
+</div>
+
+<div class="skill">
+<h3>CSS</h3>
+<img src="css.gif">
+<p>I design responsive layouts and attractive UI using CSS.</p>
+</div>
+
+<div class="skill">
+<h3>JavaScript</h3>
+<img src="js.gif">
+<p>I add interactivity and dynamic behaviour to websites.</p>
+</div>
+
+<div class="skill">
+<h3>.NET</h3>
+<img src="net.gif">
+<p>I build secure and scalable web applications using .NET.</p>
+</div>
+
+</div>
+
+</section>
+
+<hr>
+
+<!-- PROJECTS -->
+
+<section class="projects">
+
+<h1>Projects</h1>
+
+<div class="project-grid">
+
+<div class="project">
+
+<h2>Finance Tracker App</h2>
+
+<img src="fintrack.gif">
+
+<p>
+Finance Tracker helps users manage daily expenses and income
+and monitor their financial habits.
+</p>
+
+</div>
+
+<div class="project">
+
+<h2>Study Planner App</h2>
+
+<img src="studys.gif">
+
+<p>
+Study Planner helps students organize their study schedules
+and improve productivity.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<hr>
+
+<footer>
+
+© Nikitha | nikithavarshini3@gmail.com | 7689564323
+
+</footer>
+
+</body>
+</html>
