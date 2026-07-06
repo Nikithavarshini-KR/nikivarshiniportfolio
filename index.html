@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
 <title>Portfolio</title>
 
 <style>
@@ -10,45 +9,47 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Georgia, serif;
+font-family: Georgia, serif;
 }
 
 body{
 background:purple;
 color:white;
-line-height:1.6;
 }
 
 /* NAVBAR */
 
-nav{
+.navbar{
 display:flex;
 justify-content:space-between;
 align-items:center;
-padding:20px 80px;
+padding:20px 60px;
+flex-wrap:wrap;
 }
 
-nav ul{
+.navbar ul{
 display:flex;
 gap:30px;
 list-style:none;
+}
+
+.navbar ul li{
+cursor:pointer;
 font-weight:bold;
 }
 
 /* HERO */
 
 .hero{
-display:grid;
-grid-template-columns:1fr 1fr;
+display:flex;
+justify-content:space-between;
 align-items:center;
-gap:40px;
-padding:80px;
+flex-wrap:wrap;
+padding:60px;
 }
 
 .hero-text{
-display:flex;
-flex-direction:column;
-gap:15px;
+max-width:550px;
 }
 
 .hero-text h3,
@@ -57,47 +58,44 @@ gap:15px;
 background:white;
 color:purple;
 padding:10px 20px;
-border-radius:25px;
-width:fit-content;
-}
-
-.hero-img{
-text-align:center;
+border-radius:30px;
+display:inline-block;
+margin-bottom:10px;
 }
 
 .hero-img img{
-width:320px;
+width:330px;
 border-radius:150px;
 border:5px solid white;
-animation:float 3s ease-in-out infinite;
+animation: float 3s ease-in-out infinite;
 }
 
 @keyframes float{
-0%{transform:translateY(0)}
-50%{transform:translateY(-15px)}
-100%{transform:translateY(0)}
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
 }
 
 /* ABOUT */
 
 .about{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:50px;
+display:flex;
 align-items:center;
-padding:80px;
+justify-content:center;
+gap:40px;
+padding:60px;
+flex-wrap:wrap;
 }
 
 .about img{
-width:300px;
-border-radius:140px;
+width:320px;
+border-radius:150px;
 border:5px solid white;
+animation: float 3s ease-in-out infinite;
 }
 
 .about-text{
-display:flex;
-flex-direction:column;
-gap:15px;
+max-width:550px;
 }
 
 .about-text h2,
@@ -105,12 +103,13 @@ gap:15px;
 background:white;
 color:purple;
 padding:10px 20px;
-border-radius:25px;
-width:fit-content;
+border-radius:30px;
+display:inline-block;
+margin-bottom:10px;
 }
 
 .about-text p{
-background:#f5f0d8;
+background:white;
 color:purple;
 padding:20px;
 border-radius:20px;
@@ -120,53 +119,85 @@ border-radius:20px;
 
 .skills{
 text-align:center;
-padding:70px;
+padding:50px 20px;
 }
 
-.skills-grid{
-margin-top:40px;
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+.skills h1{
+margin-bottom:30px;
+}
+
+.skills-container{
+display:flex;
+justify-content:center;
 gap:30px;
+flex-wrap:wrap;
 }
 
-.skill{
+.skill-box{
 background:white;
 color:purple;
+width:220px;
 padding:20px;
 border-radius:20px;
+text-align:center;
 }
 
-.skill img{
-width:70px;
+.skill-box img{
+width:80px;
 margin:10px 0;
 }
 
 /* PROJECTS */
 
-.projects{
-text-align:center;
-padding:70px;
+#projects{
+    padding:60px 8%;
+    text-align:center;
 }
 
-.project-grid{
-margin-top:40px;
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:40px;
+#projects h1{
+    color:white;
+    font-size:35px;
+    margin-bottom:40px;
 }
 
-.project{
-background:white;
-color:purple;
-padding:20px;
-border-radius:20px;
+.project-container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
 }
 
-.project img{
-width:100%;
-border-radius:20px;
-margin:15px 0;
+.project-card{
+    width:360px;
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    transition:0.4s;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+}
+
+.project-card h2{
+    color:purple;
+    margin-bottom:15px;
+}
+
+.project-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:18px;
+}
+
+.project-card p{
+    color:purple;
+    font-size:17px;
+    line-height:1.6;
+    text-align:justify;
 }
 
 /* FOOTER */
@@ -174,49 +205,42 @@ margin:15px 0;
 footer{
 text-align:center;
 padding:30px;
+margin-top:40px;
 }
 
 /* MOBILE */
 
 @media(max-width:768px){
 
-nav{
+.navbar{
 flex-direction:column;
-gap:10px;
+gap:15px;
 }
 
 .hero{
-grid-template-columns:1fr;
+flex-direction:column;
 text-align:center;
-padding:50px 30px;
+}
+
+.hero-img{
+margin-top:30px;
 }
 
 .about{
-grid-template-columns:1fr;
+flex-direction:column;
 text-align:center;
-padding:50px 30px;
-}
-
-.hero-text h3,
-.hero-text h2,
-.hero-text p,
-.about-text h2,
-.about-text h3{
-margin:auto;
 }
 
 }
 
 </style>
-
 </head>
 
 <body>
 
 <!-- NAVBAR -->
 
-<nav>
-
+<div class="navbar">
 <h1>PORTFOLIO</h1>
 
 <ul>
@@ -225,143 +249,141 @@ margin:auto;
 <li>Skills</li>
 <li>Projects</li>
 </ul>
-
-</nav>
+</div>
 
 <hr>
 
 <!-- HERO -->
 
-<section class="hero">
+<div class="hero">
 
 <div class="hero-text">
-
-<h3>Hello I'm</h3>
-<h2>Nikitha Varshini KR</h2>
+<h3>Hello I'm</h3><br>
+<h2>Nikitha Varshini KR</h2><br>
 
 <p>
 I have learned .NET framework and gained knowledge in building applications.
 It helps developers create secure and scalable software solutions.
 </p>
-
 </div>
 
 <div class="hero-img">
 <img src="girl.gif">
 </div>
 
-</section>
+</div>
 
 <hr>
 
 <!-- ABOUT -->
 
-<section class="about">
+<div class="about">
 
-<div style="text-align:center">
 <img src="girl1.gif">
-</div>
 
 <div class="about-text">
 
-<h2>About Me</h2>
+<h2>About Me</h2><br>
 <h3>Aspiring .NET Developer</h3>
 
 <p>
-Hi I am Nikitha Varshini. I have learned .NET and developed
-basic skills in building web and application solutions using
-this framework. It helps create secure, scalable, and efficient
-software applications.
+Hi I am Nikitha Varshini, a .NET Developer.  
+I have learned .NET and developed basic skills in building web and application solutions using this framework.  
+It helps in creating secure, scalable, and efficient software applications.
 </p>
 
 </div>
 
-</section>
+</div>
 
 <hr>
 
 <!-- SKILLS -->
 
-<section class="skills">
+<div class="skills">
 
 <h1>Skills</h1>
 
-<div class="skills-grid">
+<div class="skills-container">
 
-<div class="skill">
+<div class="skill-box">
 <h3>HTML</h3>
 <img src="html.gif">
-<p>I structure web pages using headings, forms, images and links.</p>
+<p>I use HTML to structure web pages using headings, images, links and forms.</p>
 </div>
 
-<div class="skill">
+<div class="skill-box">
 <h3>CSS</h3>
 <img src="css.gif">
-<p>I design responsive layouts and attractive UI using CSS.</p>
+<p>I design responsive and attractive layouts using CSS.</p>
 </div>
 
-<div class="skill">
+<div class="skill-box">
 <h3>JavaScript</h3>
 <img src="js.gif">
-<p>I add interactivity and dynamic behaviour to websites.</p>
+<p>I use JavaScript to create interactive web applications.</p>
 </div>
 
-<div class="skill">
-<h3>.NET</h3>
+<div class="skill-box">
+<h3>ASP.NET Core</h3>
 <img src="net.gif">
-<p>I build secure and scalable web applications using .NET.</p>
+<p>I build secure and scalable web applications using .NET framework.</p>
 </div>
 
+<div class="skill-box">
+<h3>SQL Server</h3>
+<img src="sql.gif">
+<p>Skilled in SQL Server for data storage,and efficient database operations</p>
 </div>
 
-</section>
+
+</div>
+</div>
 
 <hr>
 
 <!-- PROJECTS -->
 
-<section class="projects">
+<section id="projects">
+    <h1>Projects</h1>
 
-<h1>Projects</h1>
+    <div class="project-container">
 
-<div class="project-grid">
+        <!-- Quiz Portal -->
+        <div class="project-card">
+            <h2>Quiz Portal</h2>
 
-<div class="project">
+            <img src="quizportal.gif" alt="Quiz Portal">
 
-<h2>Finance Tracker App</h2>
+            <p>
+                Developed a responsive Quiz Portal using HTML, CSS and JavaScript.
+                Users can attempt quizzes, view their final score instantly,
+                and improve their knowledge through an interactive interface.
+            </p>
+        </div>
 
-<img src="fintrack.gif">
+        <!-- Placement Tracker -->
+        <div class="project-card">
+            <h2>Placement Tracker</h2>
 
-<p>
-Finance Tracker helps users manage daily expenses and income
-and monitor their financial habits.
-</p>
+            <img src="place.gif" alt="Placement Tracker">
 
-</div>
+            <p>
+                Built a Placement Tracker using React.js, Node.js, Express.js SQL Server.
+                Students can access study materials,
+                aptitude tests and track placement progress.
+            </p>
+        </div>
 
-<div class="project">
-
-<h2>Study Planner App</h2>
-
-<img src="studys.gif">
-
-<p>
-Study Planner helps students organize their study schedules
-and improve productivity.
-</p>
-
-</div>
-
-</div>
-
+    </div>
 </section>
+
+
 
 <hr>
 
 <footer>
-
-© Nikitha | nikithavarshini3@gmail.com | 
-
+© Nikitha | nikithavarshini3@gmail.com | 7689564323
 </footer>
 
 </body>
